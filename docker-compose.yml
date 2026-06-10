@@ -1,0 +1,26 @@
+# =============================================================================
+#  PostgreSQL + pgvector — Docker Compose (DB only)
+# =============================================================================
+
+services:
+
+  # ── PostgreSQL + pgvector ──────────────────────────────────────────────────
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-docmgmt}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-docmgmt_secret_2024}
+      POSTGRES_DB: ${POSTGRES_DB:-docmgmt}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docmgmt -d docmgmt"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
